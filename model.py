@@ -3,7 +3,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 import joblib
-import mlflow
 
 # Load dataset
 df = pd.read_csv("data/Iris.csv")
@@ -24,8 +23,6 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# Start MLflow
-mlflow.start_run()
 
 # Create model
 model = LogisticRegression(max_iter=200)
@@ -42,13 +39,9 @@ accuracy = accuracy_score(y_test, y_pred)
 print("Model trained successfully!")
 print("Accuracy:", accuracy)
 
-# Log metric
-mlflow.log_metric("accuracy", accuracy)
 
 # Save model
 joblib.dump(model, "model.pkl")
 
 print("Model saved as model.pkl")
 
-# End MLflow
-mlflow.end_run()
