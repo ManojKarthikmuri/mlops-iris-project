@@ -29,10 +29,6 @@ jobs:
         aws configure set aws_secret_access_key ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws configure set default.region ap-south-1
 
-    - name: Pull Data using DVC
-      run: |
-        dvc pull
-
     - name: Run DVC Pipeline
       run: |
         dvc repro
