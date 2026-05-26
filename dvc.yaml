@@ -1,0 +1,8 @@
+stages:
+  train:
+    cmd: python model.py
+    deps:
+      - model.py
+      - data/Iris.csv
+    outs:
+      - model.pkl
