@@ -29,9 +29,9 @@ jobs:
         aws configure set aws_secret_access_key ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         aws configure set default.region ap-south-1
 
-    - name: Run DVC Pipeline
+    - name: Train Model
       run: |
-        dvc repro
+        python model.py
 
     - name: Build Docker Image
       run: |
