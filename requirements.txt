@@ -2,8 +2,4 @@ pandas
 numpy
 scikit-learn
 streamlit
-mlflow
-dvc
-dvc[s3]
-boto3
 joblib
